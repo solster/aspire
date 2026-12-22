@@ -19,7 +19,7 @@ public sealed class AzureCommunicationServicesResource : AzureProvisioningResour
     {
         var cs = CommunicationService.FromExisting(
             this.GetBicepIdentifier(),
-            CommunicationService.ResourceVersions.V2023_04_01);
+            CommunicationService.ResourceVersions.V2025_09_01);
 
         TryApplyExistingResourceAnnotation(this, infra, cs);
         infra.Add(cs);
@@ -35,13 +35,13 @@ public sealed class AzureCommunicationServicesResource : AzureProvisioningResour
             {
                 var existing = CommunicationService.FromExisting(
                     identifier,
-                    CommunicationService.ResourceVersions.V2023_04_01);
+                    CommunicationService.ResourceVersions.V2025_09_01);
                 existing.Name = name;
                 return existing;
             },
             infrastructure => new CommunicationService(
                 infrastructure.AspireResource.GetBicepIdentifier(),
-                CommunicationService.ResourceVersions.V2023_04_01));
+                CommunicationService.ResourceVersions.V2025_09_01));
 
         infra.Add(new ProvisioningOutput("hostName", typeof(string)) { Value = cs.HostName });
     }
